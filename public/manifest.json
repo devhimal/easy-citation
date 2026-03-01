@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Scholar Citation Assistant",
+  "version": "1.0",
+  "description": "Save citations from Google Scholar and insert them into Google Docs.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "src/background/index.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://scholar.google.com/*"],
+      "js": ["src/content_scholar/index.js"]
+    },
+    {
+      "matches": ["https://docs.google.com/document/*"],
+      "js": ["src/content_docs/index.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*.png", "index.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
